@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Renewal CSM Choice Scoring Input",
+  "type": "object",
+  "required": ["organization_uuid", "organization_name", "stage", "answers"],
+  "additionalProperties": true,
+  "properties": {
+    "organization_uuid": {"type": "string"},
+    "organization_name": {"type": "string"},
+    "stage": {"const": "renewal"},
+    "answers": {
+      "type": "object",
+      "required": [
+        "key_person_status",
+        "automation_owner_status",
+        "app_build_status",
+        "business_demand_status",
+        "value_recognition_status",
+        "sales_relationship_status",
+        "upsell_signals"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "key_person_status": {
+          "type": "string",
+          "enum": ["stable", "changed_reconnected", "changed_not_reconnected", "unclear_key_person", "unknown"]
+        },
+        "automation_owner_status": {
+          "type": "string",
+          "enum": ["clear_active", "clear_inactive", "owner_changed", "no_owner", "unknown"]
+        },
+        "app_build_status": {
+          "type": "string",
+          "enum": ["continuous_building", "occasional_building", "no_builder", "maintain_only", "unknown"]
+        },
+        "business_demand_status": {
+          "type": "string",
+          "enum": ["continuous_demand", "occasional_demand", "no_demand", "demand_shelved", "unknown"]
+        },
+        "value_recognition_status": {
+          "type": "string",
+          "enum": ["clear_recognition", "basic_recognition", "weak_recognition", "no_recognition", "unknown"]
+        },
+        "sales_relationship_status": {
+          "type": "string",
+          "enum": ["good", "normal", "risky", "bad", "not_synced"]
+        },
+        "upsell_signals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "account_expansion",
+              "robot_resource_expansion",
+              "new_department_expansion",
+              "ai_workos_opportunity",
+              "new_scenario",
+              "no_opportunity",
+              "unknown"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

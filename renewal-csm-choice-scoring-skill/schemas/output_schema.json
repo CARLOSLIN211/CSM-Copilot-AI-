@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Renewal CSM Choice Scoring Output",
+  "type": "object",
+  "required": [
+    "organization_uuid",
+    "organization_name",
+    "stage",
+    "dimension",
+    "score_100",
+    "weighted_score_10",
+    "question_scores",
+    "risk_tags",
+    "warnings",
+    "missing_fields",
+    "is_valid"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "organization_uuid": {"type": "string"},
+    "organization_name": {"type": "string"},
+    "stage": {"type": "string"},
+    "dimension": {"const": "csm_choice_score"},
+    "score_100": {"type": "number", "minimum": 0, "maximum": 100},
+    "weighted_score_10": {"type": "number", "minimum": 0, "maximum": 10},
+    "question_scores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["answer", "score", "weight", "weighted_contribution"],
+        "additionalProperties": false,
+        "properties": {
+          "answer": {},
+          "score": {"type": "number", "minimum": 0, "maximum": 100},
+          "weight": {"type": "number", "minimum": 0, "maximum": 1},
+          "weighted_contribution": {"type": "number", "minimum": 0, "maximum": 100}
+        }
+      }
+    },
+    "risk_tags": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "missing_fields": {"type": "array", "items": {"type": "string"}},
+    "is_valid": {"type": "boolean"}
+  }
+}

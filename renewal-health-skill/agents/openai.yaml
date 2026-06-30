@@ -1,0 +1,6 @@
+interface:
+  display_name: "续费健康度评分"
+  short_description: "基于提取器结构化数据输出续费健康分、依据与风险信号"
+  default_prompt: "Use $renewal-health-score to score these structured renewal customer records and return JSON only."
+policy:
+  allow_implicit_invocation: true

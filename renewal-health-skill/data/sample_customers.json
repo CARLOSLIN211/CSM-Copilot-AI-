@@ -1,0 +1,85 @@
+[
+  {
+    "customer": {
+      "organization_uuid": "org-healthy",
+      "organization_name": "高健康示例客户",
+      "customer_short_name": "高健康",
+      "renewal_stage": "路径清晰，关键人清晰，方案清晰，客情清晰"
+    },
+    "account_metrics": {
+      "total_advanced_accounts": 100,
+      "active_advanced_accounts": 95
+    },
+    "runtime_metrics": {
+      "monthly_formal_runtime_hours": 360,
+      "half_year_normal_runtime_hours": 2000,
+      "normal_run_count": 90,
+      "total_run_count": 100,
+      "unattended_runtime_hours": 288,
+      "total_runtime_hours": 360
+    },
+    "app_metrics": {
+      "monthly_new_apps": 12,
+      "half_year_new_apps": 60,
+      "active_apps_current_period": 10,
+      "top_app_runtime_hours_current_period": 90
+    },
+    "journey_business_metrics": {
+      "customer_journey_count_current_period": 3,
+      "customer_journey_content_current_period": "续费路径清晰，关键人清晰，方案清晰。",
+      "csm_subjective_risk": false,
+      "csm_remark": "客情清晰",
+      "renewal_risk_reason": ""
+    }
+  },
+  {
+    "customer": {
+      "organization_uuid": "org-risk",
+      "organization_name": "高风险示例客户",
+      "customer_short_name": "高风险"
+    },
+    "account_metrics": {
+      "total_advanced_accounts": 100,
+      "active_advanced_accounts": 30
+    },
+    "runtime_metrics": {
+      "monthly_formal_runtime_hours": 12,
+      "half_year_normal_runtime_hours": 120,
+      "normal_run_count": 30,
+      "total_run_count": 100,
+      "unattended_runtime_hours": 20,
+      "total_runtime_hours": 100
+    },
+    "app_metrics": {
+      "monthly_new_apps": 0,
+      "half_year_new_apps": 0,
+      "active_apps_current_period": 0,
+      "top_app_runtime_hours_current_period": 5
+    },
+    "journey_business_metrics": {
+      "customer_journey_count_current_period": 1,
+      "customer_journey_content_current_period": "客户无响应，负责人不明。",
+      "csm_subjective_risk": true,
+      "csm_remark": "客户无响应",
+      "renewal_risk_reason": "客户无响应"
+    }
+  },
+  {
+    "customer": {
+      "organization_uuid": "org-conflict",
+      "organization_name": "冲突示例客户",
+      "customer_short_name": "冲突"
+    },
+    "source_payloads": {
+      "html_extracted": {
+        "monthly_formal_runtime_hours": 200,
+        "normal_run_count": 70,
+        "total_run_count": 100
+      },
+      "excel_extracted": {
+        "monthly_formal_runtime_hours": 100,
+        "renewal_stage": "已建立联系，但续费方案尚未最终确认"
+      }
+    }
+  }
+]

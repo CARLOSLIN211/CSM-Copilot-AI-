@@ -1,0 +1,13 @@
+{
+  "name": "csm-copilot-orchestrators",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "csm-health-score": "node src/cli/csm-health-score.ts",
+    "test": "node --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

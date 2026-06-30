@@ -1,0 +1,121 @@
+{
+  "dimension": "csm_choice_score",
+  "stage": "renewal",
+  "default_missing_score": 50,
+  "default_invalid_score": 50,
+  "weighted_multiplier": 0.1,
+  "questions": {
+    "key_person_status": {
+      "type": "single",
+      "question": "当前主要对接人 / 关键人是否稳定？",
+      "weight": 0.15,
+      "options": {
+        "stable": {"label": "稳定未变更", "score": 100, "tag": "key_person_stable"},
+        "changed_reconnected": {"label": "已变更且重新建联", "score": 80, "tag": "key_person_changed_but_reconnected"},
+        "changed_not_reconnected": {"label": "已变更但未重新建联", "score": 35, "tag": "key_person_changed_not_reconnected"},
+        "unclear_key_person": {"label": "关键人不明确", "score": 30, "tag": "key_person_unclear"},
+        "unknown": {"label": "暂不清楚", "score": 50, "tag": "key_person_unknown"}
+      }
+    },
+    "automation_owner_status": {
+      "type": "single",
+      "question": "客户内部现在是否有人负责自动化项目？",
+      "weight": 0.15,
+      "options": {
+        "clear_active": {"label": "有明确负责人且活跃", "score": 100, "tag": "owner_active"},
+        "clear_inactive": {"label": "有负责人但不活跃", "score": 65, "tag": "owner_inactive"},
+        "owner_changed": {"label": "负责人已变更", "score": 45, "tag": "owner_changed"},
+        "no_owner": {"label": "暂无负责人", "score": 30, "tag": "no_owner"},
+        "unknown": {"label": "暂不清楚", "score": 50, "tag": "owner_unknown"}
+      }
+    },
+    "app_build_status": {
+      "type": "single",
+      "question": "当前客户是否还有人在搭建或维护应用？",
+      "weight": 0.15,
+      "options": {
+        "continuous_building": {"label": "持续搭建", "score": 100, "tag": "app_continuous_building"},
+        "occasional_building": {"label": "偶尔搭建", "score": 75, "tag": "app_occasional_building"},
+        "maintain_only": {"label": "只维护不新增", "score": 60, "tag": "app_maintain_only"},
+        "no_builder": {"label": "基本没人搭建", "score": 30, "tag": "app_no_builder"},
+        "unknown": {"label": "暂不清楚", "score": 50, "tag": "app_build_unknown"}
+      }
+    },
+    "business_demand_status": {
+      "type": "single",
+      "question": "客户业务侧是否还在提出新需求？",
+      "weight": 0.15,
+      "options": {
+        "continuous_demand": {"label": "持续提需求", "score": 100, "tag": "demand_continuous"},
+        "occasional_demand": {"label": "偶尔提需求", "score": 75, "tag": "demand_occasional"},
+        "no_demand": {"label": "基本不提需求", "score": 35, "tag": "demand_weak"},
+        "demand_shelved": {"label": "需求被搁置", "score": 30, "tag": "demand_shelved"},
+        "unknown": {"label": "暂不清楚", "score": 50, "tag": "demand_unknown"}
+      }
+    },
+    "value_recognition_status": {
+      "type": "single",
+      "question": "客户当前是否认可产品带来的价值？",
+      "weight": 0.2,
+      "options": {
+        "clear_recognition": {"label": "明确认可", "score": 100, "tag": "value_clearly_recognized"},
+        "basic_recognition": {"label": "基本认可", "score": 80, "tag": "value_basically_recognized"},
+        "weak_recognition": {"label": "价值感一般", "score": 55, "tag": "value_weakly_recognized"},
+        "no_recognition": {"label": "不认可", "score": 25, "tag": "value_not_recognized"},
+        "unknown": {"label": "暂不清楚", "score": 50, "tag": "value_unknown"}
+      }
+    },
+    "sales_relationship_status": {
+      "type": "single",
+      "question": "销售反馈当前客户客情如何？",
+      "weight": 0.1,
+      "options": {
+        "good": {"label": "客情良好", "score": 100, "tag": "sales_relationship_good"},
+        "normal": {"label": "客情一般", "score": 75, "tag": "sales_relationship_normal"},
+        "risky": {"label": "存在风险", "score": 40, "tag": "sales_relationship_risky"},
+        "bad": {"label": "明确不佳", "score": 25, "tag": "sales_relationship_bad"},
+        "not_synced": {"label": "暂未同步", "score": 50, "tag": "sales_relationship_not_synced"}
+      }
+    },
+    "upsell_signals": {
+      "type": "multi",
+      "question": "当前是否发现明确扩展或增购机会？",
+      "weight": 0.1,
+      "positive_options": [
+        "account_expansion",
+        "robot_resource_expansion",
+        "new_department_expansion",
+        "ai_workos_opportunity",
+        "new_scenario"
+      ],
+      "positive_score_rules": [
+        {"min_count": 3, "score": 100},
+        {"min_count": 2, "score": 85},
+        {"min_count": 1, "score": 70}
+      ],
+      "empty_score": 50,
+      "only_no_opportunity_score": 40,
+      "only_unknown_score": 50,
+      "opportunity_detected_tag": "upsell_signal_detected",
+      "options": {
+        "account_expansion": {"label": "账号扩容", "tag": "upsell_account_expansion"},
+        "robot_resource_expansion": {"label": "机器人资源扩容", "tag": "upsell_robot_resource_expansion"},
+        "new_department_expansion": {"label": "新部门拓展", "tag": "upsell_new_department_expansion"},
+        "ai_workos_opportunity": {"label": "AI能力或 AI WorkOS 机会", "tag": "upsell_ai_workos_opportunity"},
+        "new_scenario": {"label": "新场景需求", "tag": "upsell_new_scenario"},
+        "no_opportunity": {"label": "暂无机会", "tag": "no_upsell_opportunity"},
+        "unknown": {"label": "暂不清楚", "tag": "upsell_unknown"}
+      }
+    }
+  },
+  "warnings": {
+    "missing_field": "{field}: 缺失答案，已按 unknown / 50 分处理",
+    "invalid_stage": "stage 必须为 renewal，当前值为 {value}",
+    "missing_required": "{field}: 缺失必填字段",
+    "invalid_single_option": "{field}: 非法选项值 {value}，已按 50 分处理",
+    "invalid_multi_shape": "{field}: 多选题答案必须为数组，已按 50 分处理",
+    "invalid_multi_option": "{field}: 包含非法选项值 {value}，已按 50 分处理",
+    "upsell_conflict": "upsell_signals_contains_conflict: no_opportunity 与正向机会信号同时出现，已按正向机会项计分",
+    "upsell_unknown_conflict": "upsell_signals_contains_unknown_conflict: unknown 与其他选项同时出现，已忽略 unknown"
+  }
+}

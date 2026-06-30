@@ -1,0 +1,40 @@
+<html>
+  <body>
+    <p>客户: 星云科技有限公司 | 周期: 2026-05-01 至 2026-05-31</p>
+    <div class="card">
+      <h3>正式运行时长</h3>
+      <p class="roi-val" data-period="100.5h" data-total="500.5h">500.5h</p>
+      <div class="metric-sub">总运行时长: <span class="roi-val" data-period="120.5h" data-total="600.5h">600.5h</span></div>
+    </div>
+    <div class="card"><h3>人机比</h3><p>10</p></div>
+    <div class="card"><h3>总应用数量</h3><p>50</p></div>
+    <div class="card"><h3>本期活跃应用数量</h3><p>12</p></div>
+    <div class="card"><h3>本期新增应用数量</h3><p>3</p></div>
+    <script>
+      var fig_mon_dur = {"data":[
+        {"name":"正式运行","x":["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05"],"y":[10,20,30,40,50,60]},
+        {"name":"调试/其他","x":["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05"],"y":[1,2,3,4,5,6]}
+      ]};
+      var fig_mon_count = {"data":[
+        {"name":"正式运行(次)","x":["2026-05"],"y":[7]},
+        {"name":"调试/其他(次)","x":["2026-05"],"y":[8]}
+      ]};
+      var fig_trend = {"data":[
+        {"name":"正式","x":["2026-05-01","2026-05-02"],"y":[10,20]},
+        {"name":"调试","x":["2026-05-01","2026-05-02"],"y":[1,3]}
+      ]};
+      var detailPieData = {"Unattended":{"values":[90,5]}};
+      var ganttData = [
+        {"User":"机器人A","Start":"2026-05-01T08:00:00","End":"2026-05-01T10:00:00","Category":"Unattended","App":"订单同步"},
+        {"User":"机器人B","Start":"2026-05-01T10:00:00","End":"2026-05-01T11:00:00","Category":"Dev","App":"库存同步"}
+      ];
+      var boxData = [
+        {"User":"机器人A","Category":"Unattended","Status":"正常结束","IsAbnormal":false},
+        {"User":"机器人B","Category":"Dev","Status":"异常结束","IsAbnormal":true}
+      ];
+      Plotly.newPlot('period_top_chart', {"data":[
+        {"name":"张三","x":{"dtype":"f8","bdata":"AAAAAAAAJEAAAAAAAAA0QA=="},"y":["应用A","应用B"]}
+      ]});
+    </script>
+  </body>
+</html>

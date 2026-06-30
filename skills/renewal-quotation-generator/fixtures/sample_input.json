@@ -1,0 +1,71 @@
+{
+  "customer_info": {
+    "customer_name": "芒可生物",
+    "customer_short_name": "芒可",
+    "company_name": "广州芒可生物科技有限公司",
+    "contact_name": "王经理",
+    "contact_phone": "13800000000",
+    "company_address": "浙江省杭州市余杭区鼎创财富中心B1幢302"
+  },
+  "account_manager_info": {
+    "name": "米世栋",
+    "title": "客户成功经理",
+    "phone": "15690336251"
+  },
+  "quotation_info": {
+    "quotation_title": "影刀产品报价单",
+    "quotation_date": "2026-06-30",
+    "valid_until": "2026-07-31",
+    "tax_included": true,
+    "currency": "CNY",
+    "quote_no": "YD-RENEWAL-20260630-001",
+    "contract_period": "2026-08-01 至 2027-07-31",
+    "remark": ""
+  },
+  "commercial_context": {
+    "customer_category": "增购客户",
+    "renewal_amount": 59800,
+    "current_advanced_accounts": 6,
+    "active_advanced_accounts": 6,
+    "recommended_advanced_accounts": 15,
+    "business_plan_summary": "原 6 个高级账号续约，新增 7 个高级账号，赠送 2 个高级账号。",
+    "approval_status": "draft"
+  },
+  "line_items": [
+    {
+      "item_no": 1,
+      "product_name": "影刀企业版高级账号",
+      "unit_price": 9966.6667,
+      "quantity": 6,
+      "unit": "个/年",
+      "amount": 59800,
+      "amount_override": 59800,
+      "item_type": "renewal",
+      "remark": "原方案续约"
+    },
+    {
+      "item_no": 2,
+      "product_name": "影刀企业版高级账号",
+      "unit_price": 7000,
+      "quantity": 7,
+      "unit": "个/年",
+      "amount": 49000,
+      "amount_override": null,
+      "item_type": "upsell",
+      "remark": "26年度增购"
+    },
+    {
+      "item_no": 3,
+      "product_name": "影刀企业版高级账号",
+      "unit_price": 10000,
+      "quantity": 2,
+      "unit": "个/年",
+      "amount": 0,
+      "amount_override": null,
+      "item_type": "gift",
+      "remark": "26年度续费方案，赠送"
+    }
+  ],
+  "template_path": "",
+  "output_dir": ""
+}

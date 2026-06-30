@@ -1,0 +1,6 @@
+interface:
+  display_name: "续费 CSM 选择题评分"
+  short_description: "将CSM主观选择题转为续费健康度评分"
+  default_prompt: "Use $renewal-csm-choice-scoring-skill to ask CSM choice questions, record answers, and return deterministic JSON scoring only."
+policy:
+  allow_implicit_invocation: true

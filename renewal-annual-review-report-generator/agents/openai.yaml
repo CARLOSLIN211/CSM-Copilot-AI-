@@ -1,0 +1,7 @@
+interface:
+  display_name: "年度复盘报告生成器"
+  short_description: "生成续费客户年度复盘Markdown报告"
+  default_prompt: "Use $renewal-annual-review-report-generator to generate a customer-facing annual renewal review report from upstream health score and service action JSON."
+
+policy:
+  allow_implicit_invocation: true

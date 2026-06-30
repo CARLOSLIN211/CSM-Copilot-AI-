@@ -1,0 +1,4 @@
+interface:
+  display_name: "续费服务动作推荐"
+  short_description: "根据续费健康度评分输出生成可追溯的 CSM/TS/销售服务动作建议。"
+  default_prompt: "根据前置续费健康度评分结果，生成续费客户服务动作建议。"

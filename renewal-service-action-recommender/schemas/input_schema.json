@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenewalServiceActionInput",
+  "type": "object",
+  "required": ["customer_name", "days_to_expire", "health_score", "customer_type", "metrics", "csm_inputs"],
+  "properties": {
+    "customer_name": {"type": "string"},
+    "customer_stage": {"type": "string"},
+    "days_to_expire": {"type": "number"},
+    "health_score": {"type": "number"},
+    "customer_type": {"type": "string", "enum": ["风险客户", "平续客户", "增购客户"]},
+    "score_basis": {"type": "array", "items": {"type": "string"}},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "advanced_account_saturation": {"type": "number"},
+        "monthly_formal_run_hours": {"type": "number"},
+        "half_year_formal_run_hours": {"type": "number"},
+        "formal_run_ratio": {"type": "number"},
+        "unattended_ratio": {"type": "number"},
+        "normal_end_rate": {"type": "number"},
+        "abnormal_or_cancel_ratio": {"type": "number"},
+        "active_app_count": {"type": "number"},
+        "new_app_count": {"type": "number"},
+        "long_term_new_app_count_low": {"type": "boolean"},
+        "max_single_app_run_hours": {"type": "number"},
+        "robot_resource_saturation": {"type": "number"},
+        "scheduled_robot_account_count": {"type": "number"},
+        "total_advanced_account_count": {"type": "number"},
+        "monthly_formal_run_hours_trend": {"type": "string", "enum": ["stable", "up", "down", "high_stable", "unknown"]},
+        "new_app_count_trend": {"type": "string", "enum": ["stable", "up", "down", "unknown"]},
+        "active_app_business_coverage": {"type": "string", "enum": ["single", "multiple", "unknown"]}
+      }
+    },
+    "csm_inputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "has_expansion_signal": {"type": "boolean"},
+        "has_budget_risk": {"type": "boolean"},
+        "has_key_person_change": {"type": "boolean"},
+        "has_new_department_interest": {"type": "boolean"},
+        "has_new_scenario_interest": {"type": "boolean"},
+        "has_new_function_interest": {"type": "boolean"},
+        "has_ai_interest": {"type": "boolean"},
+        "has_customer_complaint": {"type": "boolean"},
+        "has_stable_visit_record": {"type": "boolean"},
+        "has_training_record": {"type": "boolean"},
+        "has_project_record": {"type": "boolean"},
+        "has_qbr_record": {"type": "boolean"},
+        "has_clear_renewal_contact": {"type": "boolean"},
+        "has_clear_procurement_process": {"type": "boolean"},
+        "has_clear_business_package": {"type": "boolean"},
+        "has_clear_expire_timeline": {"type": "boolean"},
+        "has_industry_tag": {"type": "boolean"},
+        "has_clear_application_scope": {"type": "boolean"},
+        "has_stable_roi_proof": {"type": "boolean"},
+        "sales_feedback_poor_response": {"type": "boolean"},
+        "sales_feedback_bad_relationship": {"type": "boolean"},
+        "csm_note": {"type": "string"}
+      }
+    },
+    "material_template_config": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    }
+  }
+}

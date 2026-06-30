@@ -1,0 +1,56 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Customer-specific extraction dumps kept for local debugging only
+automation-excel-report-extractor/data_sample_*.json
+automation-productivity-report-extractor/data/*.json
+automation-report-recognition/data/*.json
+automation-report-recognition/data/*.md
+automation-report-recognition/docs/*.md
+
+# Skill-local generated outputs
+**/outputs/*
+
+# Generated CSM outputs and customer-specific run artifacts.
+# Keep .gitkeep placeholders so GitHub preserves the output directory shape.
+src/outputs/*
+!src/outputs/csm-health-score/
+src/outputs/csm-health-score/*
+!src/outputs/csm-health-score/.gitkeep
+!src/outputs/csm-service-actions/
+src/outputs/csm-service-actions/*
+!src/outputs/csm-service-actions/.gitkeep
+
+# Local temp files
+tmp/
+temp/
+*.tmp
+*.bak

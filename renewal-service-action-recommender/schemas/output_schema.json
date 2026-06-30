@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenewalServiceActionOutput",
+  "type": "object",
+  "required": [
+    "customer_name",
+    "customer_stage_desc",
+    "health_score",
+    "original_customer_type",
+    "display_customer_type",
+    "service_mode",
+    "core_metrics",
+    "current_situation",
+    "trigger_action_items",
+    "service_suggestions",
+    "materials_to_prepare",
+    "risk_or_opportunity_notes",
+    "data_gap",
+    "next_step"
+  ],
+  "properties": {
+    "customer_name": {"type": "string"},
+    "customer_stage_desc": {"type": "string"},
+    "health_score": {"type": ["number", "null"]},
+    "original_customer_type": {"type": "string"},
+    "display_customer_type": {"type": "string"},
+    "service_mode": {"type": "string"},
+    "core_metrics": {"type": "array"},
+    "current_situation": {
+      "type": "object",
+      "required": ["summary", "reasons"],
+      "properties": {
+        "summary": {"type": "string"},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "trigger_action_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_rule_id",
+          "trigger_indicator",
+          "actual_value",
+          "customer_situation",
+          "recommended_action",
+          "owner",
+          "priority",
+          "materials"
+        ]
+      }
+    },
+    "service_suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "source_rule_ids",
+          "source_trigger_indicators",
+          "owner",
+          "priority",
+          "reason",
+          "expected_output"
+        ]
+      }
+    },
+    "materials_to_prepare": {"type": "array"},
+    "risk_or_opportunity_notes": {"type": "array", "items": {"type": "string"}},
+    "data_gap": {"type": "array"},
+    "next_step": {"type": "string"}
+  }
+}
