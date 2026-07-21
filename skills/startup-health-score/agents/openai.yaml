@@ -1,0 +1,6 @@
+interface:
+  display_name: "启动健康度评分"
+  short_description: "基于启动期结构化数据计算健康分、分层与诊断依据"
+  default_prompt: "Use $startup-health-score to score structured startup customer records and return JSON only."
+policy:
+  allow_implicit_invocation: true

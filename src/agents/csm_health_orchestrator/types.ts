@@ -9,6 +9,7 @@ export interface CsmHealthOrchestratorInput {
   run_id?: string;
   questionnaire_answers?: Record<string, unknown>;
   material_template_config?: Record<string, string>;
+  material_knowledge_base_file?: string;
   annual_review_options?: {
     output_dir?: string;
     product_update_blocks?: unknown[];
@@ -196,6 +197,25 @@ export interface AnnualReviewPipelineOutput {
   generated: boolean;
   message: string;
   result?: unknown;
+  display_text?: string;
+  warnings?: string[];
+}
+
+export interface MaterialRecommendationPipelineOutput {
+  enabled: boolean;
+  generated: boolean;
+  skipped: boolean;
+  message: string;
+  result?: unknown;
+  warnings?: string[];
+}
+
+export interface ServiceResultPipelineOutput {
+  enabled: boolean;
+  generated: boolean;
+  skipped: boolean;
+  message: string;
+  result?: unknown;
   warnings?: string[];
 }
 
@@ -230,10 +250,14 @@ export interface CsmHealthScoreOutput {
     questionnaire_success: boolean;
     score_success: boolean;
     service_action_success: boolean;
+    material_retrieval_success: boolean;
+    service_result_output_success: boolean;
     annual_review_success: boolean;
     quotation_success: boolean;
   };
   service_action_recommendation: ServiceActionPipelineOutput;
+  material_recommendation: MaterialRecommendationPipelineOutput;
+  service_result_output: ServiceResultPipelineOutput;
   annual_review_report: AnnualReviewPipelineOutput;
   renewal_quotation: QuotationPipelineOutput;
   intermediate_results: {

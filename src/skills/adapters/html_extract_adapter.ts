@@ -29,7 +29,7 @@ export async function extractHtmlReport(input: {
       "--output",
       outputPath
     ], {
-      cwd: resolve("automation-productivity-report-extractor"),
+      cwd: resolve("skills", "automation-productivity-report-extractor"),
       windowsHide: true
     });
     return normalizeHtmlExtract(JSON.parse(await readFile(outputPath, "utf8")));

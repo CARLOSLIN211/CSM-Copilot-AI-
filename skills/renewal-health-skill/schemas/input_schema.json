@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenewalHealthScoreInput",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "customer": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "organization_uuid": { "type": ["string", "null"] },
+        "organization_name": { "type": ["string", "null"] },
+        "customer_short_name": { "type": ["string", "null"] },
+        "customer_star_level": { "type": ["string", "null"] },
+        "owner_csm": { "type": ["string", "null"] },
+        "technical_support": { "type": ["string", "null"] },
+        "renewal_stage": { "type": ["string", "null"] },
+        "contract_start_date": { "type": ["string", "null"] },
+        "contract_end_date": { "type": ["string", "null"] },
+        "days_to_expire": { "type": ["integer", "null"] },
+        "renewal_amount": { "type": ["number", "null"] }
+      }
+    },
+    "account_metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "total_advanced_accounts": { "type": ["number", "null"], "minimum": 0 },
+        "active_advanced_accounts": { "type": ["number", "null"], "minimum": 0 },
+        "active_basic_accounts": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "runtime_metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "monthly_formal_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "月度正式运行时长，需与 monthly_total_runtime_hours 同口径"
+        },
+        "monthly_non_debug_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "月度非调试运行时长，可作为 monthly_formal_runtime_hours 的近似值"
+        },
+        "monthly_total_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "月度总运行时长，用于计算 formal_runtime_ratio 和无人值守时长占比"
+        },
+        "half_year_normal_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "半年度正常或正式运行时长"
+        },
+        "half_year_total_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "半年度总运行时长，仅在 half_year_normal_runtime_hours 缺失时作为近似值"
+        },
+        "normal_run_count": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "当前统计周期内正常结束次数"
+        },
+        "total_run_count": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "当前统计周期内总运行次数"
+        },
+        "unattended_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "月度无人值守运行时长，需优先与 monthly_total_runtime_hours 同口径"
+        },
+        "total_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "兼容旧字段。历史上可能表示累计总运行时长；新数据请使用 monthly_total_runtime_hours 或 cumulative_total_runtime_hours"
+        },
+        "cumulative_total_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "客户自接入以来的累计总运行时长，非月度值，不用于计算 formal_runtime_ratio"
+        },
+        "unattended_run_count": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "当前统计周期内无人值守运行次数"
+        },
+        "debug_runtime_hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "当前统计周期内调试运行时长"
+        }
+      }
+    },
+    "app_metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "monthly_new_apps": { "type": ["number", "null"], "minimum": 0 },
+        "half_year_new_apps": { "type": ["number", "null"], "minimum": 0 },
+        "active_apps_current_period": { "type": ["number", "null"], "minimum": 0 },
+        "top_app_runtime_hours_current_period": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "resource_metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "robot_resource_scheduling_score": { "type": ["number", "null"] },
+        "robot_resource_saturation": { "type": ["number", "null"] }
+      }
+    },
+    "journey_business_metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "customer_journey_count_current_period": { "type": ["number", "null"], "minimum": 0 },
+        "customer_journey_content_current_period": { "type": ["string", "null"] },
+        "csm_subjective_risk": { "type": ["boolean", "null"] },
+        "csm_remark": { "type": ["string", "null"] },
+        "renewal_risk_reason": { "type": ["string", "null"] }
+      }
+    },
+    "source_payloads": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "html_extracted": { "type": "object", "additionalProperties": true },
+        "excel_extracted": { "type": "object", "additionalProperties": true }
+      }
+    }
+  }
+}

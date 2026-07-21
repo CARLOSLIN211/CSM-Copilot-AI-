@@ -1,4 +1,0 @@
-interface:
-  display_name: "Excel Report Extractor"
-  short_description: "Extract customer health JSON from Yingdao Excel reports"
-  default_prompt: "Use $automation-excel-report-extractor to extract renewal or onboarding JSON from a Yingdao automation productivity Excel workbook."

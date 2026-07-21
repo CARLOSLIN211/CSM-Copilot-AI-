@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartupInternalOutputFormatterInput",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "customer_profile": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "customer_name": { "type": "string" },
+        "organization_uuid": { "type": "string" },
+        "customer_short_name": { "type": "string" },
+        "customer_star_level": { "type": "string" },
+        "csm_owner": { "type": "string" },
+        "technical_support": { "type": "string" },
+        "contract_start_date": { "type": "string" },
+        "signed_days": { "type": "number" },
+        "customer_stage": { "type": "string" }
+      }
+    },
+    "startup_health_result": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "startup_health_score": { "type": "number" },
+        "startup_health_level": { "type": "string" },
+        "diagnosis_type": { "type": "string" },
+        "score_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "key_metrics": { "type": "object", "additionalProperties": true },
+    "current_situation": { "type": "object", "additionalProperties": true },
+    "risk_summary": { "type": "object", "additionalProperties": true },
+    "ticket_summary": { "type": "object", "additionalProperties": true },
+    "csm_priority_actions": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "object", "additionalProperties": true }
+        ]
+      }
+    },
+    "recommended_materials": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "object", "additionalProperties": true }
+        ]
+      }
+    }
+  }
+}

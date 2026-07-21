@@ -1,0 +1,7 @@
+interface:
+  display_name: "启动期对内结构化输出"
+  short_description: "整合启动期上游结果生成内部Markdown结论"
+  default_prompt: "Use $startup-internal-output-formatter to format startup customer health, actions, tickets, and materials into an internal CSM Markdown output."
+
+policy:
+  allow_implicit_invocation: true

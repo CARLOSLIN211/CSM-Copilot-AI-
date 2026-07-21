@@ -69,7 +69,7 @@ export function buildAnnualReviewContext(input: {
     material_template_links: input.materialTemplateConfig ?? {},
     product_update_blocks: input.options?.product_update_blocks ?? [],
     case_reference_links: input.options?.case_reference_links ?? [],
-    output_dir: input.options?.output_dir ?? "src/outputs/csm-health-score/annual-review-reports"
+    output_dir: input.options?.output_dir ?? "src/outputs/csm-health-score/automation-value-reports"
   };
 }
 

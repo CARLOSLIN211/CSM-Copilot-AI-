@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartupHealthScoreResult",
+  "type": "object",
+  "required": [
+    "organization_name",
+    "model_version",
+    "total_score",
+    "health_level",
+    "module_scores",
+    "key_findings",
+    "risk_points",
+    "opportunity_points",
+    "suggested_csm_actions",
+    "calculation_details",
+    "confidence",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "organization_uuid": { "type": ["string", "null"] },
+    "organization_name": { "type": "string" },
+    "customer_short_name": { "type": ["string", "null"] },
+    "model_version": { "const": "startup-health-score-v3" },
+    "total_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "health_level": { "enum": ["健康", "合格", "预警"] },
+    "module_scores": {
+      "type": "object",
+      "required": ["startup_rate", "penetration", "stability"],
+      "properties": {
+        "startup_rate": {
+          "type": "object",
+          "required": ["score", "max_score", "activation_score", "active_account_score", "reason"],
+          "properties": {
+            "score": { "type": "number", "minimum": 0, "maximum": 40 },
+            "max_score": { "const": 40 },
+            "activation_score": { "type": "number", "minimum": 0, "maximum": 25 },
+            "active_account_score": { "type": "number", "minimum": 0, "maximum": 15 },
+            "activation_rate": { "type": ["number", "null"] },
+            "active_account_rate": { "type": ["number", "null"] },
+            "reason": { "type": "string" }
+          }
+        },
+        "penetration": {
+          "type": "object",
+          "required": ["score", "max_score", "active_app_score", "deep_app_score", "reason"],
+          "properties": {
+            "score": { "type": "number", "minimum": 0, "maximum": 35 },
+            "max_score": { "const": 35 },
+            "active_app_score": { "type": "number", "minimum": 0, "maximum": 20 },
+            "deep_app_score": { "type": "number", "minimum": 0, "maximum": 15 },
+            "active_app_rate": { "type": ["number", "null"] },
+            "value_index_vi": { "type": ["number", "null"] },
+            "reason": { "type": "string" }
+          }
+        },
+        "stability": {
+          "type": "object",
+          "required": ["score", "max_score", "production_success_score", "volatility_score", "reason"],
+          "properties": {
+            "score": { "type": "number", "minimum": 0, "maximum": 25 },
+            "max_score": { "const": 25 },
+            "production_success_score": { "type": "number", "minimum": 0, "maximum": 15 },
+            "volatility_score": { "type": "number", "minimum": 0, "maximum": 10 },
+            "production_success_rate": { "type": ["number", "null"] },
+            "runtime_volatility": { "type": ["number", "null"] },
+            "reason": { "type": "string" }
+          }
+        }
+      }
+    },
+    "key_findings": { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+    "risk_points": { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+    "opportunity_points": { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+    "suggested_csm_actions": { "type": "array", "items": { "type": "string" }, "maxItems": 5 },
+    "calculation_details": { "type": "object", "additionalProperties": true },
+    "confidence": { "enum": ["高", "中", "低"] },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

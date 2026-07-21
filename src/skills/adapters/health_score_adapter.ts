@@ -24,7 +24,7 @@ export async function scoreRenewalHealth(input: CustomerHealthContext): Promise<
       "--output",
       outputPath
     ], {
-      cwd: resolve("renewal-health-skill"),
+      cwd: resolve("skills", "renewal-health-skill"),
       windowsHide: true
     });
     const raw = JSON.parse(await readFile(outputPath, "utf8"));

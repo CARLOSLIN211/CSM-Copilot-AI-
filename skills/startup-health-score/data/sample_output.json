@@ -1,0 +1,148 @@
+{
+  "organization_uuid": "org-startup-001",
+  "organization_name": "启动健康客户",
+  "customer_short_name": "健康客户",
+  "model_version": "startup-health-score-v3",
+  "total_score": 100.0,
+  "health_level": "健康",
+  "module_scores": {
+    "startup_rate": {
+      "score": 40.0,
+      "max_score": 40,
+      "activation_score": 25.0,
+      "active_account_score": 15.0,
+      "activation_rate": 1.0,
+      "active_account_rate": 0.8,
+      "reason": "账号激活率 100.0%，账号激活度得 25 分。；账号活跃率 80.0%，账号活跃度得 15 分。"
+    },
+    "penetration": {
+      "score": 35.0,
+      "max_score": 35,
+      "active_app_score": 20.0,
+      "deep_app_score": 15.0,
+      "active_app_rate": 0.875,
+      "value_index_vi": 10.6429,
+      "reason": "活跃应用占比 87.5%，活跃应用得 20 分。；深度应用价值指数 VI=10.6429 小时/个，得 15 分。"
+    },
+    "stability": {
+      "score": 25.0,
+      "max_score": 25,
+      "production_success_score": 15.0,
+      "volatility_score": 10.0,
+      "production_success_rate": 0.98,
+      "runtime_volatility": 0.0157,
+      "reason": "生产成功率 98.0%，生产成功率得 15 分。；运行波动率 0.0157，波动率得 10 分。"
+    }
+  },
+  "key_findings": [
+    "客户当前启动健康度为【健康】，总分 100 分。",
+    "近15日运行节奏稳定，客户已形成规律使用。",
+    "账号激活度较高，客户已开始使用高级账号。"
+  ],
+  "risk_points": [],
+  "opportunity_points": [
+    "当前启动质量较好，可沉淀样板流程并推动横向复制。"
+  ],
+  "suggested_csm_actions": [
+    "进行价值萃取，把成熟流程沉淀为客户内部样板。",
+    "推动稳定场景横向复制到其他部门或相邻业务线。",
+    "提炼可复用行业方案，为后续续费、增购和 QBR 积累价值证据。"
+  ],
+  "calculation_details": {
+    "account_details": {
+      "total_advanced_accounts": 10.0,
+      "activated_advanced_accounts": 10.0,
+      "active_advanced_accounts": 8.0,
+      "activation_rate": 1.0,
+      "active_account_rate": 0.8
+    },
+    "app_details": {
+      "total_app_count": 8.0,
+      "active_app_count": 7.0,
+      "active_app_rate": 0.875,
+      "value_index_vi": 10.6429,
+      "app_value_details": [
+        {
+          "app_id": "app-1",
+          "app_name": "库存对账",
+          "monthly_formal_runtime_hours": 12.0,
+          "command_line_count": 620.0,
+          "complexity_weight": 1.5,
+          "weighted_runtime_value": 18.0,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-2",
+          "app_name": "价格同步",
+          "monthly_formal_runtime_hours": 10.0,
+          "command_line_count": 540.0,
+          "complexity_weight": 1.5,
+          "weighted_runtime_value": 15.0,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-3",
+          "app_name": "订单处理",
+          "monthly_formal_runtime_hours": 9.0,
+          "command_line_count": 480.0,
+          "complexity_weight": 1.0,
+          "weighted_runtime_value": 9.0,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-4",
+          "app_name": "报表生成",
+          "monthly_formal_runtime_hours": 8.0,
+          "command_line_count": 420.0,
+          "complexity_weight": 1.0,
+          "weighted_runtime_value": 8.0,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-5",
+          "app_name": "工单同步",
+          "monthly_formal_runtime_hours": 8.0,
+          "command_line_count": 360.0,
+          "complexity_weight": 1.0,
+          "weighted_runtime_value": 8.0,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-6",
+          "app_name": "物流查询",
+          "monthly_formal_runtime_hours": 6.0,
+          "command_line_count": 320.0,
+          "complexity_weight": 1.0,
+          "weighted_runtime_value": 6.0,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-7",
+          "app_name": "发票校验",
+          "monthly_formal_runtime_hours": 7.0,
+          "command_line_count": 700.0,
+          "complexity_weight": 1.5,
+          "weighted_runtime_value": 10.5,
+          "is_effective_app": true
+        },
+        {
+          "app_id": "app-8",
+          "app_name": "轻量工具",
+          "monthly_formal_runtime_hours": 1.0,
+          "command_line_count": 80.0,
+          "complexity_weight": 0.1,
+          "weighted_runtime_value": 0.1,
+          "is_effective_app": false
+        }
+      ]
+    },
+    "stability_details": {
+      "production_success_rate": 0.98,
+      "runtime_volatility": 0.0157,
+      "recent_15_days_avg_runtime_hours": 10.0333,
+      "recent_15_days_std_runtime_hours": 0.1578
+    }
+  },
+  "confidence": "高",
+  "warnings": []
+}

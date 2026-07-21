@@ -1,4 +1,0 @@
-interface:
-  display_name: "Automation Productivity Extractor"
-  short_description: "Extract standardized JSON from RPA productivity reports"
-  default_prompt: "Use $automation-productivity-report-extractor to extract standardized customer productivity JSON from an automation report HTML."

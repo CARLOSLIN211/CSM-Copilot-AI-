@@ -1,0 +1,4 @@
+interface:
+  display_name: "客户全维度运营指标查询"
+  short_description: "按客户名称查询组织租户合同指标并汇总八模块运营报表"
+  default_prompt: "Use $customer-operations-report to query a customer full-dimensional operations report by customer name."

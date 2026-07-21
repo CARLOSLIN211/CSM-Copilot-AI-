@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartupHealthScoreInput",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "organization_uuid": { "type": ["string", "null"] },
+    "organization_name": { "type": "string" },
+    "customer_short_name": { "type": ["string", "null"] },
+    "customer_star_level": { "type": ["string", "null"] },
+    "csm_owner": { "type": ["string", "null"] },
+    "technical_support": { "type": ["string", "null"] },
+    "rpa_stage": { "type": ["string", "null"] },
+    "contract_start_date": { "type": ["string", "null"] },
+    "contract_end_date": { "type": ["string", "null"] },
+    "days_since_contract_start": { "type": ["integer", "null"], "minimum": 0 },
+    "days_to_expire": { "type": ["integer", "null"] },
+    "total_advanced_accounts": { "type": ["number", "null"], "minimum": 0 },
+    "activated_advanced_accounts": { "type": ["number", "null"], "minimum": 0 },
+    "active_advanced_accounts": { "type": ["number", "null"], "minimum": 0 },
+    "account_usage_details": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "account_id": { "type": ["string", "null"] },
+          "account_name": { "type": ["string", "null"] },
+          "recent_15_workday_avg_formal_runtime_hours": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "total_app_count": { "type": ["number", "null"], "minimum": 0 },
+    "active_app_count": { "type": ["number", "null"], "minimum": 0 },
+    "app_usage_details": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "app_id": { "type": ["string", "null"] },
+          "app_name": { "type": ["string", "null"] },
+          "monthly_formal_runtime_hours": { "type": ["number", "null"], "minimum": 0 },
+          "command_line_count": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "current_month_formal_runtime_hours": { "type": ["number", "null"], "minimum": 0 },
+    "current_month_total_runtime_hours": { "type": ["number", "null"], "minimum": 0 },
+    "current_month_normal_finish_count": { "type": ["number", "null"], "minimum": 0 },
+    "current_month_total_formal_run_count": { "type": ["number", "null"], "minimum": 0 },
+    "current_month_total_run_count": { "type": ["number", "null"], "minimum": 0 },
+    "recent_15_days_runtime_hours": {
+      "type": ["array", "null"],
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "recent_15_workday_avg_runtime_hours": { "type": ["number", "null"], "minimum": 0 },
+    "monthly_new_app_count": { "type": ["number", "null"], "minimum": 0 },
+    "half_year_new_app_count": { "type": ["number", "null"], "minimum": 0 },
+    "active_basic_accounts": { "type": ["number", "null"], "minimum": 0 },
+    "unattended_runtime_hours": { "type": ["number", "null"], "minimum": 0 },
+    "total_runtime_hours": { "type": ["number", "null"], "minimum": 0 },
+    "customer_journey_count": { "type": ["number", "null"], "minimum": 0 },
+    "customer_journey_content": { "type": ["string", "null"] },
+    "csm_subjective_risk": { "type": ["string", "null"] },
+    "csm_notes": { "type": ["string", "null"] }
+  }
+}

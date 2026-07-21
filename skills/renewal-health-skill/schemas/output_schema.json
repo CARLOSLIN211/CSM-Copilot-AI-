@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenewalHealthScoreOutput",
+  "type": "object",
+  "required": [
+    "organization_uuid",
+    "organization_name",
+    "customer_short_name",
+    "health_score",
+    "weighted_total_score",
+    "raw_dimension_scores",
+    "weighted_dimension_scores",
+    "customer_health_type",
+    "customer_health_type_cn",
+    "cap_applied",
+    "cap_reason",
+    "dimension_scores",
+    "derived_metrics",
+    "risk_signals",
+    "missing_fields",
+    "conflict_fields",
+    "data_quality_warnings",
+    "field_sources",
+    "confidence_level",
+    "scoring_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "organization_uuid": { "type": "string" },
+    "organization_name": { "type": "string" },
+    "customer_short_name": { "type": "string" },
+    "health_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "weighted_total_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "raw_dimension_scores": {
+      "type": "object",
+      "required": [
+        "account_saturation",
+        "production_dependency",
+        "automation_maturity",
+        "runtime_stability",
+        "app_asset_growth",
+        "business_certainty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "account_saturation": { "type": "integer", "enum": [30, 60, 80, 100] },
+        "production_dependency": { "type": "integer", "enum": [30, 60, 80, 100] },
+        "automation_maturity": { "type": "integer", "enum": [30, 60, 80, 100] },
+        "runtime_stability": { "type": "integer", "enum": [30, 60, 80, 100] },
+        "app_asset_growth": { "type": "integer", "enum": [30, 60, 80, 100] },
+        "business_certainty": { "type": "integer", "enum": [30, 60, 80, 100] }
+      }
+    },
+    "weighted_dimension_scores": {
+      "type": "object",
+      "required": [
+        "account_saturation",
+        "production_dependency",
+        "automation_maturity",
+        "runtime_stability",
+        "app_asset_growth",
+        "business_certainty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "account_saturation": { "type": "number" },
+        "production_dependency": { "type": "number" },
+        "automation_maturity": { "type": "number" },
+        "runtime_stability": { "type": "number" },
+        "app_asset_growth": { "type": "number" },
+        "business_certainty": { "type": "number" }
+      }
+    },
+    "customer_health_type": {
+      "type": "string",
+      "enum": ["A_HEALTHY_HIGH_VALUE", "B_STABLE", "C_ATTENTION_REQUIRED", "D_HIGH_RISK"]
+    },
+    "customer_health_type_cn": { "type": "string" },
+    "cap_applied": { "type": "boolean" },
+    "cap_reason": { "type": "array", "items": { "type": "string" } },
+    "dimension_scores": {
+      "type": "object",
+      "required": [
+        "account_saturation",
+        "production_dependency",
+        "automation_maturity",
+        "runtime_stability",
+        "app_asset_growth",
+        "business_certainty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "account_saturation": { "$ref": "#/$defs/dimension_score" },
+        "production_dependency": { "$ref": "#/$defs/dimension_score" },
+        "automation_maturity": { "$ref": "#/$defs/dimension_score" },
+        "runtime_stability": { "$ref": "#/$defs/dimension_score" },
+        "app_asset_growth": { "$ref": "#/$defs/dimension_score" },
+        "business_certainty": { "$ref": "#/$defs/dimension_score" }
+      }
+    },
+    "derived_metrics": {
+      "type": "object",
+      "required": [
+        "advanced_account_saturation",
+        "monthly_formal_runtime_hours",
+        "half_year_formal_runtime_hours",
+        "formal_runtime_ratio",
+        "unattended_ratio",
+        "normal_finish_rate",
+        "abnormal_finish_rate"
+      ],
+      "additionalProperties": true
+    },
+    "risk_signals": { "type": "array", "items": { "type": "string" } },
+    "missing_fields": { "type": "array", "items": { "type": "string" } },
+    "conflict_fields": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+    "data_quality_warnings": { "type": "array", "items": { "type": "string" } },
+    "field_sources": { "type": "object", "additionalProperties": { "type": "string" } },
+    "confidence_level": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+    "scoring_version": { "type": "string", "const": "renewal_health_score_v1.0" }
+  },
+  "$defs": {
+    "dimension_score": {
+      "type": "object",
+      "required": ["score", "weight", "weighted_score", "level", "evidence", "used_metrics"],
+      "additionalProperties": false,
+      "properties": {
+        "score": { "type": "integer", "enum": [30, 60, 80, 100] },
+        "weight": { "type": "number" },
+        "weighted_score": { "type": "number" },
+        "level": { "type": "string", "enum": ["excellent", "good", "watch", "risk"] },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "used_metrics": { "type": "object", "additionalProperties": true }
+      }
+    }
+  }
+}
