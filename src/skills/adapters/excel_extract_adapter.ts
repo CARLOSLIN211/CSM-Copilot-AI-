@@ -32,7 +32,7 @@ export async function extractExcelReport(input: {
       "--output",
       outputPath
     ], {
-      cwd: resolve("automation-excel-report-extractor"),
+      cwd: resolve("skills", "automation-excel-report-extractor"),
       windowsHide: true
     });
     return normalizeExcelExtract(JSON.parse(await readFile(outputPath, "utf8")));

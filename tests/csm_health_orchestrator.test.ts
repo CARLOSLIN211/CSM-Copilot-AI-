@@ -10,6 +10,7 @@ import {
 import type { CustomerHealthContext, SkillAdapters } from "../src/agents/csm_health_orchestrator/types.ts";
 import { buildAnnualReviewContext } from "../src/services/annual_review_context_builder.ts";
 import { buildRenewalServiceActionPayload } from "../src/services/service_action_context_builder.ts";
+import { generateAnnualReviewReport } from "../src/skills/adapters/annual_review_report_adapter.ts";
 import { generateRenewalQuotation } from "../src/skills/adapters/renewal_quotation_adapter.ts";
 
 test("health orchestrator can stop after health score when downstream stages are disabled", async () => {
@@ -91,6 +92,10 @@ test("health orchestrator can stop after health score when downstream stages are
     assert.equal(output.service_action_recommendation.reserved, false);
     assert.equal(output.service_action_recommendation.enabled, false);
     assert.equal(output.service_action_recommendation.generated, false);
+    assert.equal(output.material_recommendation.generated, false);
+    assert.equal(output.material_recommendation.skipped, true);
+    assert.equal(output.service_result_output.generated, false);
+    assert.equal(output.service_result_output.skipped, true);
     assert.equal(output.annual_review_report.generated, false);
     assert.equal(output.renewal_quotation.skipped, true);
     assert.equal(output.health_score.total_score, 82.5);
@@ -340,6 +345,40 @@ test("annual review context keeps suggestion observations aligned with suggestio
     "机器人资源限度月度高频，调度账号数目达到或超过总高级账号数"
   ]);
   assert.equal((payload.recommended_actions as Record<string, unknown>[])[0].action, "记录客户原话和具体需求。");
+});
+
+test("automation value report adapter returns html text for direct display", async () => {
+  const dir = join(tmpdir(), `automation-value-display-${Date.now()}`);
+  await mkdir(dir, { recursive: true });
+
+  try {
+    const result = await generateAnnualReviewReport({
+      runId: "annual-review-display-test",
+      enabled: true,
+      outputDir: dir,
+      payload: {
+        customer_name: "Example Customer",
+        customer_short_name: "Example",
+        health_score: 82,
+        customer_category: "平续客户",
+        total_runtime_hours: 120,
+        formal_runtime_hours: 120,
+        recommended_actions: ["组织年度复盘沟通，确认续费推进节奏。"],
+        required_materials: ["年度复盘总结报告"],
+        product_update_blocks: ["- 产品更新内容示例"]
+      }
+    });
+
+    assert.equal(result.generated, true);
+    assert.match(result.displayText ?? "", /<html lang="zh-CN">/);
+    assert.match(result.displayText ?? "", /Customer Application Value Report/);
+    assert.match(result.displayText ?? "", /Example Customer<br>自动化应用价值报告/);
+    assert.match(result.displayText ?? "", /¥15,000/);
+    assert.equal(result.displayText, result.raw_result?.display_text);
+    assert.equal(result.displayText, result.raw_result?.html_text);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
 
 test("quotation adapter skips generation without commercial input", async () => {

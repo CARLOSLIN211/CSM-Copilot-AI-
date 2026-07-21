@@ -88,7 +88,7 @@ export async function recommendServiceActions(
       "--output",
       outputPath
     ], {
-      cwd: resolve("renewal-service-action-recommender"),
+      cwd: resolve("skills", "renewal-service-action-recommender"),
       windowsHide: true
     });
 

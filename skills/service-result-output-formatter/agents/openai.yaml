@@ -1,0 +1,4 @@
+interface:
+  display_name: "服务结果输出整合"
+  short_description: "将上游服务结果生成带红绿灯样式的CSM Markdown报告"
+  default_prompt: "Use $service-result-output-formatter to create one polished Markdown CSM service recommendation report with traffic-light status icons."

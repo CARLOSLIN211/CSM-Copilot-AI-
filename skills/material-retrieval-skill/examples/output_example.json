@@ -1,0 +1,32 @@
+{
+  "customer_name": "示例续费客户",
+  "customer_stage": "续费期",
+  "material_recommendation_summary": {
+    "total_actions": 1,
+    "total_materials": 3,
+    "retrieval_scope": ["续费期", "全周期"],
+    "note": "本次根据服务动作推荐结果匹配材料"
+  },
+  "action_materials": [
+    {
+      "action_name": "年度复盘/QBR",
+      "action_priority": "高",
+      "action_reason": "客户进入续费沟通期，需要向高层证明自动化价值。",
+      "matched_materials": [
+        {
+          "material_name": "陶陶居｜影刀项目QBR",
+          "material_group": "年度复盘总结模板",
+          "material_url": "https://example.com/qbr",
+          "applicable_stage": "续费期",
+          "material_type": "复盘/报告材料",
+          "service_scenario": "年度复盘/QBR/高层汇报/续费价值证明",
+          "match_score": 100,
+          "match_level": "强匹配",
+          "recommend_reason": "该资料适合用于“年度复盘/QBR”：适用周期匹配、命中场景映射：年度复盘、触发条件匹配、资料优先级高。",
+          "usage_suggestion": "建议结合客户实际运行数据替换案例内容，用于复盘汇报或续费价值证明。"
+        }
+      ]
+    }
+  ],
+  "unmatched_actions": []
+}

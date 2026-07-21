@@ -1,0 +1,7 @@
+interface:
+  display_name: "自动化价值报告"
+  short_description: "生成客户自动化应用价值HTML报告"
+  default_prompt: "Use $automation-value-report to generate a customer-facing automation application value report from provided RPA productivity metrics and business context."
+
+policy:
+  allow_implicit_invocation: true

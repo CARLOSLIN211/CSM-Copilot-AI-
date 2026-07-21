@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartupServiceActionOutput",
+  "type": "object",
+  "required": [
+    "customerName",
+    "currentStage",
+    "diagnosis",
+    "serviceStrategy",
+    "csmPriorityActions",
+    "tsSupportActions",
+    "recommendedMaterials",
+    "fifteenDayPlan",
+    "dataGap"
+  ],
+  "properties": {
+    "customerName": { "type": "string" },
+    "currentStage": { "type": "string" },
+    "diagnosis": {
+      "type": "object",
+      "required": ["type", "keyJudgement"],
+      "properties": {
+        "type": { "type": "string" },
+        "keyJudgement": { "type": "string" }
+      }
+    },
+    "serviceStrategy": {
+      "type": "object",
+      "required": ["priority", "strategySummary"],
+      "properties": {
+        "priority": { "type": "string" },
+        "strategySummary": { "type": "string" }
+      }
+    },
+    "csmPriorityActions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "tsSupportActions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "recommendedMaterials": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["materialName", "sourceActionCodes", "purpose"],
+        "properties": {
+          "materialName": { "type": "string" },
+          "sourceActionCodes": { "type": "array", "items": { "type": "string" } },
+          "purpose": { "type": "string" }
+        }
+      }
+    },
+    "fifteenDayPlan": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["phase", "days", "focus", "actions"],
+        "properties": {
+          "phase": { "type": "string" },
+          "days": { "type": "string" },
+          "focus": { "type": "string" },
+          "actions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "dataGap": { "type": "array" }
+  },
+  "$defs": {
+    "action": {
+      "type": "object",
+      "required": [
+        "actionCode",
+        "action",
+        "actionPriorityScore",
+        "triggerReason",
+        "owner",
+        "suggestedDeadline",
+        "expectedOutcome",
+        "recommendedMaterials"
+      ],
+      "properties": {
+        "actionCode": { "type": "string" },
+        "action": { "type": "string" },
+        "actionPriorityScore": { "type": "number" },
+        "triggerReason": { "type": "string" },
+        "owner": { "enum": ["CSM", "TS", "客户", "CSM+TS", "CSM+商务", "CSM+客户"] },
+        "suggestedDeadline": { "type": "string" },
+        "expectedOutcome": { "type": "string" },
+        "recommendedMaterials": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

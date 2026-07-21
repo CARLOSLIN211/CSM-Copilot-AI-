@@ -19,6 +19,8 @@ import { scoreQuestionnaire } from "../../skills/adapters/questionnaire_score_ad
 import { scoreRenewalHealth } from "../../skills/adapters/health_score_adapter.ts";
 import { recommendServiceActions } from "../../skills/adapters/service_action_adapter.ts";
 import type { ServiceActionResult } from "../../skills/adapters/service_action_adapter.ts";
+import { retrieveServiceMaterials } from "../../skills/adapters/material_retrieval_adapter.ts";
+import type { MaterialRetrievalResult } from "../../skills/adapters/material_retrieval_adapter.ts";
 import { generateAnnualReviewReport } from "../../skills/adapters/annual_review_report_adapter.ts";
 import { generateRenewalQuotation } from "../../skills/adapters/renewal_quotation_adapter.ts";
 import { buildCustomerHealthContext } from "../../services/customer_health_context_builder.ts";
@@ -26,6 +28,8 @@ import { buildServiceActionContext } from "../../services/service_action_context
 import { serviceActionRecommendationReservation } from "../../services/service_action_policy.ts";
 import { getQuestionnaireQuestions } from "../../services/questionnaire_provider.ts";
 import { buildAnnualReviewContext } from "../../services/annual_review_context_builder.ts";
+import { buildMaterialRetrievalContext } from "../../services/material_retrieval_context_builder.ts";
+import { buildServiceResultOutput } from "../../services/service_result_output_builder.ts";
 
 const defaultAdapters: SkillAdapters = {
   extractHtmlReport,
@@ -100,6 +104,23 @@ export async function runCsmHealthOrchestrator(
     enableServiceActionRecommendation: config.enableServiceActionRecommendation,
     serviceActionDryRun: config.serviceActionDryRun
   });
+  const materialRetrievalResult = await resolveMaterialRetrieval({
+    runId,
+    stage,
+    healthScoreResult,
+    customerHealthContext,
+    serviceActionResult,
+    enabled: config.enableMaterialRetrieval,
+    knowledgeBasePath: input.material_knowledge_base_file
+  });
+  const serviceResultOutput = resolveServiceResultOutput({
+    stage,
+    healthScoreResult,
+    customerHealthContext,
+    serviceActionResult,
+    materialRetrievalResult,
+    enabled: config.enableServiceResultOutput
+  });
   const annualReviewResult = await resolveAnnualReviewReport({
     runId,
     stage,
@@ -152,6 +173,8 @@ export async function runCsmHealthOrchestrator(
       questionnaire_success: questionnaire.is_valid,
       score_success: true,
       service_action_success: serviceActionResult.generated,
+      material_retrieval_success: materialRetrievalResult.generated,
+      service_result_output_success: serviceResultOutput.generated,
       annual_review_success: annualReviewResult.generated,
       quotation_success: quotationResult.generated
     },
@@ -163,6 +186,15 @@ export async function runCsmHealthOrchestrator(
       result: serviceActionResult.raw_result,
       warnings: serviceActionResult.warnings
     },
+    material_recommendation: {
+      enabled: materialRetrievalResult.enabled,
+      generated: materialRetrievalResult.generated,
+      skipped: materialRetrievalResult.skipped,
+      message: materialRetrievalResult.summary ?? "",
+      result: materialRetrievalResult.raw_result,
+      warnings: materialRetrievalResult.warnings
+    },
+    service_result_output: serviceResultOutput,
     annual_review_report: annualReviewResult,
     renewal_quotation: quotationResult,
     intermediate_results: {
@@ -176,6 +208,86 @@ export async function runCsmHealthOrchestrator(
   }
 
   return output;
+}
+
+async function resolveMaterialRetrieval(input: {
+  runId: string;
+  stage: ResolvedCustomerStage;
+  healthScoreResult: HealthScoreResult;
+  customerHealthContext: CustomerHealthContext;
+  serviceActionResult: ServiceActionResult;
+  enabled: boolean;
+  knowledgeBasePath?: string;
+}): Promise<MaterialRetrievalResult> {
+  if (!input.serviceActionResult.generated) {
+    return {
+      enabled: input.enabled,
+      generated: false,
+      skipped: true,
+      warnings: ["Service action recommendation was not generated; material retrieval skipped."],
+      summary: "服务动作推荐未生成，服务资料检索已跳过。"
+    };
+  }
+
+  return retrieveServiceMaterials({
+    runId: input.runId,
+    retrieverInput: buildMaterialRetrievalContext({
+      stage: input.stage,
+      healthScoreResult: input.healthScoreResult,
+      customerHealthContext: input.customerHealthContext,
+      serviceActionResult: input.serviceActionResult
+    }),
+    knowledgeBasePath: input.knowledgeBasePath,
+    options: {
+      enabled: input.enabled
+    }
+  });
+}
+
+function resolveServiceResultOutput(input: {
+  stage: ResolvedCustomerStage;
+  healthScoreResult: HealthScoreResult;
+  customerHealthContext: CustomerHealthContext;
+  serviceActionResult: ServiceActionResult;
+  materialRetrievalResult: MaterialRetrievalResult;
+  enabled: boolean;
+}) {
+  if (!input.enabled) {
+    return {
+      enabled: false,
+      generated: false,
+      skipped: true,
+      message: "服务结果输出整合已禁用。",
+      warnings: ["Service result output integration is disabled by orchestrator config."]
+    };
+  }
+
+  if (!input.serviceActionResult.generated) {
+    return {
+      enabled: true,
+      generated: false,
+      skipped: true,
+      message: "服务动作推荐未生成，服务结果输出整合已跳过。",
+      warnings: ["Service action recommendation was not generated; service result output skipped."]
+    };
+  }
+
+  const result = buildServiceResultOutput({
+    stage: input.stage,
+    healthScoreResult: input.healthScoreResult,
+    customerHealthContext: input.customerHealthContext,
+    serviceActionResult: input.serviceActionResult,
+    materialRetrievalResult: input.materialRetrievalResult
+  });
+
+  return {
+    enabled: true,
+    generated: true,
+    skipped: false,
+    message: `服务结果输出已整合：${result.summary.total_actions} 个动作，${result.summary.total_materials} 个材料。`,
+    result,
+    warnings: input.materialRetrievalResult.warnings
+  };
 }
 
 async function validateInputFiles(input: CsmHealthOrchestratorInput): Promise<void> {
@@ -308,8 +420,8 @@ async function resolveAnnualReviewReport(input: {
     return {
       enabled: false,
       generated: false,
-      message: "年度复盘报告生成已禁用。",
-      warnings: ["Annual review report generation is disabled by orchestrator config."]
+      message: "自动化应用价值报告生成已禁用。",
+      warnings: ["Automation value report generation is disabled by orchestrator config."]
     };
   }
 
@@ -333,6 +445,7 @@ async function resolveAnnualReviewReport(input: {
     generated: result.generated,
     message: result.summary ?? "",
     result: result.raw_result,
+    display_text: result.displayText,
     warnings: result.warnings
   };
 }
@@ -385,7 +498,9 @@ function renderSummary(output: CsmHealthScoreOutput): string {
     `Conflict fields: ${output.validation.conflict_fields.map((item) => item.field).join(", ") || "none"}`,
     `Warnings: ${output.validation.warnings.join("; ") || "none"}`,
     "",
-    "Service action recommendation is reserved but disabled in the current MVP.",
+    `Service action recommendation: ${output.service_action_recommendation.message}`,
+    `Material recommendation: ${output.material_recommendation.message}`,
+    `Service result output: ${output.service_result_output.message}`,
     ""
   ].join("\n");
 }

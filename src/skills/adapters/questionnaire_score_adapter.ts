@@ -67,7 +67,7 @@ export async function scoreQuestionnaire(input: {
       "--output",
       outputPath
     ], {
-      cwd: resolve("renewal-csm-choice-scoring-skill"),
+      cwd: resolve("skills", "renewal-csm-choice-scoring-skill"),
       windowsHide: true
     });
 

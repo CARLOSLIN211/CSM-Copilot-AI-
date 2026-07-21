@@ -19,6 +19,7 @@ export interface AnnualReviewReportResult {
   generated: boolean;
   warnings: string[];
   summary?: string;
+  displayText?: string;
   raw_result?: Record<string, unknown>;
 }
 
@@ -29,15 +30,15 @@ export async function generateAnnualReviewReport(
     return {
       enabled: false,
       generated: false,
-      warnings: ["Annual review report generation is disabled by orchestrator config."],
-      summary: "年度复盘报告生成已禁用。"
+      warnings: ["Automation value report generation is disabled by orchestrator config."],
+      summary: "自动化应用价值报告生成已禁用。"
     };
   }
 
   const tempDir = resolve("src", "outputs", "csm-health-score", ".adapter-temp");
   await mkdir(tempDir, { recursive: true });
-  const inputPath = join(tempDir, `${input.runId || randomUUID()}-annual-review-input.json`);
-  const outputPath = join(tempDir, `${input.runId || randomUUID()}-annual-review-output.json`);
+  const inputPath = join(tempDir, `${input.runId || randomUUID()}-automation-value-input.json`);
+  const outputPath = join(tempDir, `${input.runId || randomUUID()}-automation-value-output.json`);
 
   try {
     await writeFile(inputPath, `${JSON.stringify(input.payload, null, 2)}\n`, "utf8");
@@ -46,15 +47,24 @@ export async function generateAnnualReviewReport(
       args.push("--report-output-dir", resolve(input.outputDir));
     }
     await execFileAsync(resolvePythonExecutable(), args, {
-      cwd: resolve("renewal-annual-review-report-generator"),
+      cwd: resolve("skills", "automation-value-report"),
       windowsHide: true
     });
     const raw = JSON.parse(await readFile(outputPath, "utf8")) as Record<string, unknown>;
+    const displayText =
+      typeof raw.display_text === "string"
+        ? raw.display_text
+        : typeof raw.html_text === "string"
+          ? raw.html_text
+          : typeof raw.markdown_text === "string"
+            ? raw.markdown_text
+            : undefined;
     return {
       enabled: true,
       generated: Boolean(raw.success),
       warnings: Array.isArray(raw.warnings) ? raw.warnings.map(String) : [],
-      summary: "年度复盘报告已生成。",
+      summary: "自动化应用价值报告已生成。",
+      displayText,
       raw_result: raw
     };
   } finally {

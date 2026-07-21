@@ -1,0 +1,16 @@
+{
+  "customer_name": "示例续费客户",
+  "customer_stage": "续费期",
+  "customer_type": "平续客户",
+  "service_recommendations": [
+    {
+      "action_name": "年度复盘/QBR",
+      "action_type": "QBR",
+      "priority": "高",
+      "reason": "客户进入续费沟通期，需要向高层证明自动化价值。",
+      "trigger_indicators": ["需要续费价值证明", "需要高层汇报"],
+      "expected_goal": "形成可用于续费沟通的复盘材料。",
+      "material_needs": ["PPT", "复盘模板", "高层汇报材料"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "customer_name": "示例启动客户",
+  "customer_stage": "启动期",
+  "customer_type": "启动低活跃客户",
+  "service_recommendations": [
+    {
+      "action_name": "首场景确认与推进",
+      "action_type": "首场景推进",
+      "priority": "高",
+      "reason": "客户尚未完成首场景确认，需要拉齐需求和推进节奏。",
+      "trigger_indicators": ["无首场景", "需求未确认", "推进缓慢"],
+      "expected_goal": "确定首批自动化场景并形成推进计划。",
+      "material_needs": ["需求管理表", "推进表", "案例"]
+    }
+  ]
+}

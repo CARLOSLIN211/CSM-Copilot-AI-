@@ -6,7 +6,7 @@ import { runCliQuestionnaire } from "../services/questionnaire_runner.ts";
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   if (!args.html || !args.excel) {
-    throw new Error("Usage: node src/cli/csm-health-score.ts --html <file> --excel <file> --stage renewal --answers <answers.json>");
+    throw new Error("Usage: node src/cli/csm-health-score.ts --html <file> --excel <file> --stage renewal --answers <answers.json> --material-knowledge-base <kb.md>");
   }
 
   const questionnaireAnswers = args.answers
@@ -29,6 +29,7 @@ async function main(): Promise<void> {
     run_id: args.runId,
     questionnaire_answers: questionnaireAnswers,
     material_template_config: materialTemplateConfig,
+    material_knowledge_base_file: args.materialKnowledgeBase,
     annual_review_options: {
       output_dir: args.annualReviewOutputDir
     },
@@ -37,6 +38,8 @@ async function main(): Promise<void> {
     questionnaireRunner: runCliQuestionnaire,
     config: {
       enableServiceActionRecommendation: args.disableActions !== "true",
+      enableMaterialRetrieval: args.disableMaterialRetrieval !== "true",
+      enableServiceResultOutput: args.disableServiceResultOutput !== "true",
       enableAnnualReviewReport: args.disableAnnualReview !== "true",
       enableRenewalQuotation: args.enableQuotation === "true" || Boolean(quotationInput)
     },
@@ -51,6 +54,8 @@ async function main(): Promise<void> {
     health_score: result.health_score,
     validation: result.validation,
     service_action_recommendation: result.service_action_recommendation,
+    material_recommendation: result.material_recommendation,
+    service_result_output: result.service_result_output,
     annual_review_report: result.annual_review_report,
     renewal_quotation: result.renewal_quotation
   }, null, 2));

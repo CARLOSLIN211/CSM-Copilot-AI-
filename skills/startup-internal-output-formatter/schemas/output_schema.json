@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartupInternalOutputFormatterOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "output_file": {
+      "type": "string",
+      "description": "Path to the generated .md file. The final assistant response should provide this path instead of pasting the Markdown body."
+    }
+  },
+  "required": ["output_file"]
+}

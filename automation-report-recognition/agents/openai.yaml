@@ -1,6 +1,0 @@
-interface:
-  display_name: "自动化报告字段识别"
-  short_description: "从自动化报告提取续费评分证据"
-  default_prompt: "Use $automation-report-recognition to extract renewal scoring evidence from this automation productivity report."
-policy:
-  allow_implicit_invocation: true

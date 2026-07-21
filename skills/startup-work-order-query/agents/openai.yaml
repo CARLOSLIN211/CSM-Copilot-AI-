@@ -1,0 +1,4 @@
+interface:
+  display_name: "辅助 Skill｜启动期工单数据查找"
+  short_description: "按客户名称查询启动期月度工单、进线、会话及服务质量数据"
+  default_prompt: "Use $startup-work-order-query to query startup-period work-order data for a customer name."

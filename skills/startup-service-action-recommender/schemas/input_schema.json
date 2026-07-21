@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartupServiceActionInput",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "customerProfile": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "organizationName": { "type": "string" },
+        "signedDays": { "type": "number" },
+        "currentStage": { "type": "string" }
+      }
+    },
+    "healthScoreResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "startupHealthScore": { "type": "number" },
+        "healthLevel": { "type": "string" },
+        "diagnosisType": { "type": "string" },
+        "scoreBreakdown": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "startupRateScore": { "type": "number" },
+            "penetrationScore": { "type": "number" },
+            "stabilityScore": { "type": "number" }
+          }
+        }
+      }
+    },
+    "operationData": { "type": "object", "additionalProperties": true },
+    "ticketData": { "type": "object", "additionalProperties": true },
+    "csmInputs": { "type": "object", "additionalProperties": true }
+  }
+}

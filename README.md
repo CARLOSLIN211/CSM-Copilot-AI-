@@ -1,6 +1,6 @@
 # CSM Copilot
 
-CSM Copilot is an agent orchestration workspace for renewal customer health scoring, service action recommendation, annual review report generation, and renewal quotation generation.
+CSM Copilot is an agent orchestration workspace for renewal customer health scoring, service action recommendation, automation value report generation, and renewal quotation generation.
 
 The project is organized as an orchestration entry plus independent skills. The orchestrator owns the execution order and input/output contracts; each skill owns one domain capability.
 
@@ -14,7 +14,9 @@ CSM orchestration entry
   -> Customer health context merge and validation
   -> Renewal health scoring
   -> Service action recommendation
-  -> Annual review report generation
+  -> Service material retrieval from knowledge base
+  -> Service result output integration
+  -> Automation value report generation
   -> Renewal quotation generation, only when commercial quotation input is provided
 ```
 
@@ -32,13 +34,16 @@ src/
   outputs/                            Local generated outputs, ignored except .gitkeep
 tests/                                Node test suite for orchestration contracts
 
-automation-productivity-report-extractor/  HTML productivity report extraction skill
-automation-excel-report-extractor/         Excel dashboard extraction skill
-renewal-csm-choice-scoring-skill/          CSM questionnaire scoring skill
-renewal-health-skill/                      Renewal health scoring skill
-renewal-service-action-recommender/        Service action recommendation skill
-renewal-annual-review-report-generator/    Annual review report generation skill
-skills/renewal-quotation-generator/        Renewal quotation generation skill
+skills/automation-productivity-report-extractor/  HTML productivity report extraction skill
+skills/automation-excel-report-extractor/         Excel dashboard extraction skill
+skills/automation-report-recognition/             Renewal report recognition helper skill
+skills/renewal-csm-choice-scoring-skill/          CSM questionnaire scoring skill
+skills/renewal-health-skill/                      Renewal health scoring skill
+skills/renewal-service-action-recommender/        Service action recommendation skill
+skills/material-retrieval-skill/                  Knowledge-base material retrieval skill
+skills/service-result-output-formatter/           Final CSM service output formatter skill
+skills/automation-value-report/                   Automation value report generation skill
+skills/renewal-quotation-generator/               Renewal quotation generation skill
 ```
 
 ## Requirements
@@ -82,7 +87,8 @@ Optional downstream inputs:
 
 ```powershell
 --material-template-config "C:\path\to\material-links.json"
---annual-review-output-dir "src\outputs\csm-health-score\annual-review-reports"
+--material-knowledge-base "C:\path\to\CSM_Agent_资料推送索引库_仅含链接.md"
+--annual-review-output-dir "src\outputs\csm-health-score\automation-value-reports"
 --quotation-input "C:\path\to\quotation-input.json"
 ```
 
@@ -90,6 +96,8 @@ Disable optional downstream stages:
 
 ```powershell
 --disable-actions
+--disable-material-retrieval
+--disable-service-result-output
 --disable-annual-review
 ```
 
@@ -116,10 +124,21 @@ python -m pip install -r requirements-dev.txt
 Python skill tests can be run per skill, for example:
 
 ```powershell
-python -m pytest renewal-health-skill\tests
-python -m pytest renewal-service-action-recommender\tests
-python -m pytest renewal-annual-review-report-generator\tests
-python -m pytest skills\renewal-quotation-generator\tests
+Push-Location skills\renewal-health-skill
+python -m pytest tests
+Pop-Location
+
+Push-Location skills\renewal-service-action-recommender
+python -m pytest tests
+Pop-Location
+
+Push-Location skills\automation-value-report
+python -m pytest tests
+Pop-Location
+
+Push-Location skills\renewal-quotation-generator
+python -m pytest tests
+Pop-Location
 ```
 
 ## Output And GitHub Sync Notes
@@ -154,9 +173,11 @@ git push -u origin main
 
 - Health scoring only outputs customer health, dimension scores, evidence, missing fields, conflict fields, and warnings.
 - Service action recommendation consumes health results and customer context. It must not recalculate health score.
-- Annual review report generation consumes health and service action outputs. It must not change customer classification.
+- Service material retrieval consumes service action results and a linked material knowledge base. It must not recalculate health score, reclassify the customer, or invent material links.
+- Service result output integration merges service actions and matched materials into a CSM-readable output. It must not create new strategy or material links.
+- Automation value report generation consumes measured automation metrics, health context, and service action outputs. It must not change customer classification or invent customer usage data.
 - Quotation generation requires explicit commercial quotation input. The orchestrator must not invent prices, discounts, gifts, or commercial strategy.
 
 ## Planned Output Layer
 
-The next productized artifact should be a compact renewal customer diagnosis card for CSM batch review. It should be implemented as a separate output layer instead of being mixed into the annual review report.
+The next productized artifact should be a compact renewal customer diagnosis card for CSM batch review. It should be implemented as a separate output layer instead of being mixed into the automation value report.

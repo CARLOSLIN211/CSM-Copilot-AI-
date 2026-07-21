@@ -1,0 +1,4 @@
+interface:
+  display_name: "启动期服务动作推荐"
+  short_description: "按启动健康分和关键业务指标生成CSM与TS优先动作建议。"
+  default_prompt: "使用 $startup-service-action-recommender 根据启动健康评分JSON生成启动期服务动作建议。"
